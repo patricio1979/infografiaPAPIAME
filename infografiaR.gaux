@@ -1,0 +1,19 @@
+return {
+ ["line_heights"]={
+ },
+ ["last_syllables"]={
+  ["77a539ef785721745495d241fb6061ea78706f1a.1"]={
+   [9]=9,
+  },
+ },
+ ["saved_lengths"]={
+ },
+ ["saved_newline_before_euouae"]={
+ },
+ ["state_hashes"]={
+  ["77a539ef785721745495d241fb6061ea78706f1a.1"]="1f8efaa22c59622cf43f3425bdfd2c68",
+ },
+ ["first_alterations"]={
+  ["77a539ef785721745495d241fb6061ea78706f1a.1"]={[1]=1,["last"]=1,},
+ },
+}

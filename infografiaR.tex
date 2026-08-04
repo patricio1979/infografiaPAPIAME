@@ -1,0 +1,540 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{musixtex}
+\usepackage{gchords}
+\usepackage[autocompile]{gregoriotex}
+\usepackage{fontspec}
+\newfontfamily{\apple}{Apple Symbols}
+\usepackage{xcolor}
+\usepackage{svg}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Escribir música en R{,} ejemplos comentados.},
+  pdfauthor={Patricio Calatayud y Luis Sánchez},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Escribir música en R, ejemplos comentados.}
+\author{Patricio Calatayud y Luis Sánchez}
+\date{2026-08-04}
+
+\begin{document}
+\maketitle
+
+En esta infografía veremos algunas estrategias para visualizar audio y
+escritura musical. Las mismas están basadas y son ampliadas desde el
+texto de Gonzato (2019). El autor solicita que se acceda al texto en
+línea, debido a la cantidad de enlaces que se actualizan constantemente.
+
+\section{1. Audio}\label{audio}
+
+Es de mucha utilidad contar con formas de abrir un archivo de audio y
+visualizarlo. En las secciones siguientes veremos algunas estrategias.
+
+\subsection{1.1 Cargar un archivo de forma
+local}\label{cargar-un-archivo-de-forma-local}
+
+\begin{verbatim}
+## Nombre del archivo: coral.mp3
+\end{verbatim}
+
+\subsection{1.2 Obtener datos del mismo}\label{obtener-datos-del-mismo}
+
+\begin{verbatim}
+## Duración: 27.072 s
+\end{verbatim}
+
+\begin{verbatim}
+## Canales: Estéreo
+\end{verbatim}
+
+\begin{verbatim}
+## Tasa de muestreo: 48000 Hz
+\end{verbatim}
+
+\begin{verbatim}
+## Resolución: 16 bits
+\end{verbatim}
+
+\subsection{Abrir un enlace para
+descargar}\label{abrir-un-enlace-para-descargar}
+
+\begin{center}
+\Large\textbf{Enlace de descarga}
+
+\vspace{0.5em}
+
+\Large\href{https://drive.google.com/file/d/1190CGbCGmThYbGj5oIXy72or6_d5ah9H/view?usp=sharing}{\texttt{audio}}
+
+\end{center}
+
+\subsection{1.3 Graficar su forma de onda
+completa}\label{graficar-su-forma-de-onda-completa}
+
+\begin{center}\includegraphics[width=0.9\linewidth]{infografiaR_files/figure-latex/forma-onda-1} \end{center}
+
+\section{2. Escritura con notación
+musical}\label{escritura-con-notaciuxf3n-musical}
+
+\subsection{\texorpdfstring{2.1 MusiX\TeX{}}{2.1 MusiX}}\label{musix}
+
+\textbf{Fragmento de Código 1.}
+
+\emph{Fragmento de código para obtener una escala musical utilizando la
+librería} MusiX\TeX{}.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{\textbackslash{}begin}\NormalTok{\{}\ExtensionTok{music}\NormalTok{\}}
+
+\FunctionTok{\textbackslash{}instrumentnumber}\NormalTok{\{1\}}
+\FunctionTok{\textbackslash{}setstaffs}\NormalTok{1\{1\}}
+\FunctionTok{\textbackslash{}setclef}\NormalTok{1\{}\FunctionTok{\textbackslash{}treble}\NormalTok{\}}
+\FunctionTok{\textbackslash{}generalsignature}\NormalTok{\{0\}}
+
+\FunctionTok{\textbackslash{}startextract}
+
+\FunctionTok{\textbackslash{}Notes}
+\FunctionTok{\textbackslash{}qa}\NormalTok{\{e\}}
+\FunctionTok{\textbackslash{}qa}\NormalTok{\{f\}}
+\FunctionTok{\textbackslash{}qa}\NormalTok{\{g\}}
+\FunctionTok{\textbackslash{}qa}\NormalTok{\{h\}}
+\FunctionTok{\textbackslash{}qa}\NormalTok{\{i\}}
+\FunctionTok{\textbackslash{}qa}\NormalTok{\{j\}}
+\FunctionTok{\textbackslash{}qa}\NormalTok{\{k\}}
+\FunctionTok{\textbackslash{}qa}\NormalTok{\{l\}}
+\FunctionTok{\textbackslash{}en}
+
+\FunctionTok{\textbackslash{}zendextract}
+
+\KeywordTok{\textbackslash{}end}\NormalTok{\{}\ExtensionTok{music}\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\emph{Nota.} Realizado con la ayuda de IA, específicamente
+\emph{Deepseek} y \emph{ChatGPT}.
+
+\textbf{Figura 1.}
+
+\emph{Imagen generada en el ambiente R Studio utilizando} MusiX\TeX{}.
+
+\begin{music}
+
+\instrumentnumber{1}
+\setstaffs1{1}
+\setclef1{\treble}
+\generalsignature{0}
+
+\startextract
+
+\Notes
+\qa{e}  % Mi
+\qa{f}  % Fa
+\qa{g}  % Sol
+\qa{h}  % La
+\qa{i}  % Si
+\qa{j}  % Do
+\qa{k}  % Re
+\qa{l}  % Mi
+\en
+
+\zendextract
+
+\end{music}
+
+\emph{Nota.} Esta escala sólo sirve de ejemplo para demostrar la
+funcionalidad de la librería MusiX\TeX{}.
+
+\subsection{2.2 Caracteres ASCII}\label{caracteres-ascii}
+
+Para introducir caracteres ASCII es fácil en HTML, pero un poco más
+intrincado en PDF. En MAC hay que añadir al YAML las líneas
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{header{-}includes:}
+\NormalTok{  {-} }\BuiltInTok{\textbackslash{}usepackage}\NormalTok{\{}\ExtensionTok{musixtex}\NormalTok{\}}
+\NormalTok{  {-} }\BuiltInTok{\textbackslash{}usepackage}\NormalTok{\{}\ExtensionTok{fontspec}\NormalTok{\}}
+\NormalTok{  {-} }\FunctionTok{\textbackslash{}newfontfamily}\NormalTok{\{}\FunctionTok{\textbackslash{}apple}\NormalTok{\}\{Apple Symbols\}}
+\end{Highlighting}
+\end{Shaded}
+
+\ldots notando que musixtex es el paquete que utilizamos para el ejemplo
+anterior. El resultado es el siguiente:
+
+\begin{center}
+\begin{tabular}{c c l}
+\hline
+Símbolo & Unicode & Nombre \\
+\hline
+{\apple\char"2669} & U+2669 & Negra (Quarter Note) \\
+{\apple\char"266A} & U+266A & Corchea (Eighth Note) \\
+{\apple\char"266B} & U+266B & Dos corcheas \\
+{\apple\char"266C} & U+266C & Dos semicorcheas \\
+{\apple\char"266D} & U+266D & Bemol \\
+{\apple\char"266E} & U+266E & Becuadro \\
+{\apple\char"266F} & U+266F & Sostenido \\
+{\apple\char"1D11E} & U+1D11E & Clave de sol \\
+{\apple\char"1D122} & U+1D122 & Clave de fa \\
+{\apple\char"1D121} & U+1D121 & Clave de do \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{2.3 Paquetes de Latex}\label{paquetes-de-latex}
+
+Existe un número cada vez más grande de paquetes que uno puede utilizar
+para música. En esta
+\href{https://tug.ctan.org/info/symbols/comprehensive/symbols-a4.pdf}{lista}
+podemos encontrarlos. Sin embargo, como avisa Gonzato (2019, p.~8), hay
+que tener cuidado con utilizar más de uno, ya que se empalman muchas
+funciones y puede haber muchas incompatibilidades. Sólo notamos que
+existen, en general dos grupos: 1. Símbolos musicales y 2. Formato de
+canciones. El segundo, para quienes hayan visto una canción del tipo
+letra+acordes, está diseñado para poner las llamadas \emph{lyrics} con
+un símbolo de acorde con letras inglesas (de la A a la G) encima para
+denominar el acorde que prevalece durante el canto de una frase. Dejamos
+al lector que escoja una librería y la explore, por lo pronto ya
+utilizamos antes MusiXTex.
+
+\subsection{2.4 Acordes}\label{acordes}
+
+Vamos a utilizar el paquete \emph{gchords} que viene documentado en
+Gonzato (2019, p.~20).
+
+Hay que añadirlo en el YAML con la línea
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{{-} }\BuiltInTok{\textbackslash{}usepackage}\NormalTok{\{}\ExtensionTok{gchords}\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+E instalarlo desde la consola de R con la línea
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{tinytex::tlmgr\_install("gchords")}
+\end{Highlighting}
+\end{Shaded}
+
+El único problema es que, como MusixTex, no funciona en HTML, con lo que
+pondremos una imagen del resultado en PDF.
+
+Como ejemplo, vamos a generar la famosa cadencia I - II - V - I
+
+\def\numfrets{4}
+
+\chords{
+
+\chord{t}{n,p3,p2,n,p1,n}{C}
+
+\chord{t}{x,x,n,p2,p3,p2}{D}
+
+\chord{t}{p3,p2,n,n,p1,n}{G}
+
+\chord{t}{n,p3,p2,n,p1,n}{C}
+
+}
+
+\subsection{2.5 Canto gregoriano}\label{canto-gregoriano}
+
+Aunque de poca utilización, vamos a utilizar el paquete
+\emph{gregoriotex} que viene documentado en Gonzato (2019, p.~29) para
+demostrar el potencial del LaTex.
+
+Hay que añadirlo en el YAML con la línea
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{{-} }\BuiltInTok{\textbackslash{}usepackage}\NormalTok{[autocompile]\{}\ExtensionTok{gregoriotex}\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+E instalarlo desde la consola de R con la línea
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{tinytex::tlmgr\_install("gregoriotex")}
+\NormalTok{tinytex::tlmgr\_install(c("gregorio", "xstring"))}
+\end{Highlighting}
+\end{Shaded}
+
+A diferencia de la librería anterior, se recomienda tener un archivo
+aparte para definir el fragmento de música. Este archivo tendrá
+terminación .gabc y le llamaremos aquí \emph{kyrie.gabc}.
+
+Como antes, el único problema es que, como MusixTex, no funciona en
+HTML, con lo que pondremos una imagen del resultado en PDF.
+
+\gregorioscore{kyrie}
+
+\subsection{2.6 Integración de
+LilyPond}\label{integraciuxf3n-de-lilypond}
+
+LilyPond es un software de acceso libre y gratuito muy potente para
+editar partituras. En muchas editoriales es el programa oficial. Aquí la
+diferencia es que hay que instalar el programa, hacer la partitura,
+convertirla a PDF y, entonces así, ponerla en el markdown. La
+instalación es simple y está documentada \href{}{aquí}
+
+Para el ejemplo utilizamos la misma escala frigia del ejemplo de
+MusixTex. Utilizamos el nombre escala-frigia.ly que puede verse en los
+archivos y se ejecuta desde la terminal con este código.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{lilypond escala{-}frigia.ly}
+\end{Highlighting}
+\end{Shaded}
+
+Esto nos devuelve un archivo PDF que insertamos aquí.
+
+\begin{center}
+
+\includegraphics{escala-frigia.cropped.pdf}
+
+\end{center}
+
+\subsection{2.7 ABC music notation}\label{abc-music-notation}
+
+Instalamos con esta línea.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{brew install abcm2ps}
+\end{Highlighting}
+\end{Shaded}
+
+Luego convertimos el archivo ABC a PS, utilizando un archivo de formato
+para limitar el tamaño de la página
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{abcm2ps escala{-}frigia.abc {-}F formato.fmt {-}O escala{-}frigiaABC.ps}
+\end{Highlighting}
+\end{Shaded}
+
+Con él utilizamos la aplicación ps2pdf que ya viene en MAC convertimos a
+PDF
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{ps2pdf escala{-}frigiaABC.ps escala{-}frigiaABC.pdf}
+\end{Highlighting}
+\end{Shaded}
+
+y terminamos con una partitura así\ldots{}
+
+\begin{center}\includegraphics{escala-frigiaABC} \end{center}
+
+Finalmente, en este
+\href{https://editor.p5js.org/patricioTics/sketches/QpOWnTbBl}{enlace}
+podemos ver una integración entre HTML y Javascript para generar un
+archivo de partitura ABC.
+
+\subsection{2.8 InScore}\label{inscore}
+
+Este software es especializado en partituras gráficas. En este
+\href{https://inscoreweb.grame.fr/}{enlace} podemos ver ejemplos de cómo
+realizar partituras en HTML y Javascript. Como en el ejemplo de ABC, la
+integración del HTML y Javascript es compleja y está lejos de la
+infografía.
+
+\section{Conclusión}\label{conclusiuxf3n}
+
+Este documento muestra diferentes formas de visualizar y generar música
+en R, utilizando R MarkDown con salidas en PDF y HTML.
+
+\subsection{Paquetes utilizados}\label{paquetes-utilizados}
+
+Para el procesamiento y análisis de audio se emplearon los paquetes
+\emph{tuneR} (\citeproc{ref-R-tuneR}{Ligges et al. 2024}),
+\emph{seewave} (\citeproc{ref-R-seewave}{Sueur et al. 2025}) y
+\emph{audio} (\citeproc{ref-R-audio}{Urbanek 2025}).
+
+Las visualizaciones fueron realizadas con \emph{ggplot2}
+(\citeproc{ref-R-ggplot2}{{Wickham et al.} 2026}) y \emph{patchwork}
+(\citeproc{ref-R-patchwork}{Pedersen 2025}).
+
+El documento fue elaborado mediante \emph{knitr}
+(\citeproc{ref-R-knitr}{Xie 2025}) y \emph{rmarkdown}
+(\citeproc{ref-R-rmarkdown}{Allaire et al. 2026}).
+
+\section{Referencias}\label{referencias}
+
+Gonzato, G. (2019). LaTeX for musicians (Version 1.0.1) {[}Computer
+software manual{]}. CTAN: Comprehensive TeX Archive Network.
+\url{https://ctan.org/pkg/latex4musicians}
+
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{1}{1}
+\bibitem[\citeproctext]{ref-R-rmarkdown}
+Allaire, JJ, Yihui Xie, Christophe Dervieux, et al. 2026.
+\emph{Rmarkdown: Dynamic Documents for r}.
+\url{https://github.com/rstudio/rmarkdown}.
+
+\bibitem[\citeproctext]{ref-R-tuneR}
+Ligges, Uwe, Sebastian Krey, Olaf Mersmann, et al. 2024. \emph{tuneR:
+Analysis of Music and Speech}.
+\url{https://tuner.R-forge.R-project.org}.
+
+\bibitem[\citeproctext]{ref-R-patchwork}
+Pedersen, Thomas Lin. 2025. \emph{Patchwork: The Composer of Plots}.
+\url{https://patchwork.data-imaginist.com}.
+
+\bibitem[\citeproctext]{ref-R-seewave}
+Sueur, Jerome, Thierry Aubin, and Caroline Simonis. 2025. \emph{Seewave:
+Sound Analysis and Synthesis}. \url{https://rug.mnhn.fr/seewave/}.
+
+\bibitem[\citeproctext]{ref-R-audio}
+Urbanek, Simon. 2025. \emph{Audio: Audio Interface for r}.
+\url{http://www.rforge.net/audio/}.
+
+\bibitem[\citeproctext]{ref-R-ggplot2}
+{Wickham, Hadley, Winston Chang, Lionel Henry, et al.} 2026.
+\emph{Ggplot2: Create Elegant Data Visualisations Using the Grammar of
+Graphics}. \url{https://ggplot2.tidyverse.org}.
+
+\bibitem[\citeproctext]{ref-R-knitr}
+Xie, Yihui. 2025. \emph{Knitr: A General-Purpose Package for Dynamic
+Report Generation in r}. \url{https://yihui.org/knitr/}.
+
+\end{CSLReferences}
+
+\end{document}

@@ -1,0 +1,27 @@
+# build.R - Genera HTML y PDF automáticamente
+library(rmarkdown)
+
+# Configuración
+archivo <- "infografiaR.Rmd"
+output_dir <- "docs"
+
+# Crear carpeta docs si no existe
+if (!dir.exists(output_dir)) dir.create(output_dir)
+
+# Generar HTML
+cat("📝 Generando HTML...\n")
+render(archivo, 
+       output_format = "html_document",
+       output_dir = output_dir,
+       output_file = "infografia.html")
+
+# Generar PDF
+cat("📝 Generando PDF...\n")
+render(archivo, 
+       output_format = "pdf_document",
+       output_dir = output_dir,
+       output_file = "infografia.pdf")
+
+cat("\n✅ ¡Completado!\n")
+cat("📄 HTML:", file.path(output_dir, "infografia.html"), "\n")
+cat("📄 PDF:", file.path(output_dir, "infografia.pdf"), "\n")
